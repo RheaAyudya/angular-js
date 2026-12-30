@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 22:30:00 +0700
+date: 2026-12-27T22:30:00+07:00
 title: "Angular Router"
 group: "Angular"
 sorts: 3
