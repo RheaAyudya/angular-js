@@ -31,8 +31,8 @@ Lifecycle hooks adalah method yang otomatis dipanggil Angular pada tahap tertent
  
 ```typescript
 export class Profile implements OnInit {
- status = signal('');
- ngOnInit() { this.status.set('Siap'); }
+  status = signal('');
+  ngOnInit() { this.status.set('Siap'); }
 }
 ```
  
@@ -42,11 +42,11 @@ Di sinilah logika persiapan ditaruh.
  
 ```typescript
 export class Child implements OnChanges {
- @Input() text = '';
- ngOnChanges(changes: SimpleChanges) {
-   const c = changes['text'];
-   console.log(c.previousValue, '->', c.currentValue);
- }
+  @Input() text = '';
+  ngOnChanges(changes: SimpleChanges) {
+    const c = changes['text'];
+    console.log(c.previousValue, '->', c.currentValue);
+  }
 }
 ```
  
@@ -57,8 +57,8 @@ Nilai sebelumnya dan nilai terbaru bisa dibandingkan.
 ```typescript
 // template: <input #box>
 export class Search implements AfterViewInit {
- @ViewChild('box') box!: ElementRef<HTMLInputElement>;
- ngAfterViewInit() { this.box.nativeElement.focus(); }
+  @ViewChild('box') box!: ElementRef<HTMLInputElement>;
+  ngAfterViewInit() { this.box.nativeElement.focus(); }
 }
 ```
  
@@ -68,11 +68,11 @@ Begitu tampilan siap, kursor langsung diarahkan ke input.
  
 ```typescript
 export class Timer implements OnInit, OnDestroy {
- seconds = signal(0);
- private id?: ReturnType<typeof setInterval>;
+  seconds = signal(0);
+  private id?: ReturnType<typeof setInterval>;
  
- ngOnInit() { this.id = setInterval(() => this.seconds.update(s => s + 1), 1000); }
- ngOnDestroy() { clearInterval(this.id); }
+  ngOnInit() { this.id = setInterval(() => this.seconds.update(s => s + 1), 1000); }
+  ngOnDestroy() { clearInterval(this.id); }
 }
 ```
  
@@ -82,10 +82,10 @@ Timer dimatikan supaya memori tidak bocor.
  
 ```typescript
 export class Resize implements OnInit, OnDestroy {
- private onResize = () => console.log(window.innerWidth);
+  private onResize = () => console.log(window.innerWidth);
  
- ngOnInit() { window.addEventListener('resize', this.onResize); }
- ngOnDestroy() { window.removeEventListener('resize', this.onResize); }
+  ngOnInit() { window.addEventListener('resize', this.onResize); }
+  ngOnDestroy() { window.removeEventListener('resize', this.onResize); }
 }
 ```
  
@@ -94,7 +94,6 @@ Listener yang dipasang sendiri harus dilepas sendiri.
 ## Security and Privacy
  
 - Bersihkan timer, subscription, dan event listener di `ngOnDestroy` agar tidak terus berjalan.
-- Hindari manipulasi DOM langsung dengan HTML dari sumber tak terpercaya.
  
 ## Technical Summary
  
@@ -117,4 +116,3 @@ Interface untuk hook ada di `@angular/core`. Dengan menulis `implements`, TypeSc
 ## Reference
  
 - W3Schools. (n.d.). *Angular lifecycle hooks*. Retrieved December 27, 2026, from https://www.w3schools.com/angular/angular_lifecycle.asp
-- W3Schools. (n.d.). *Angular security*. Retrieved December 27, 2026, from https://www.w3schools.com/angular/angular_security.asp
